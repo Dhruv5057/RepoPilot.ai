@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Cloned repositories
+server/temp/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
