@@ -3,6 +3,7 @@ import express from "express";
 import http from "http";
 import cors from "cors";
 import dotenv from "dotenv";
+import connectDB from "./MongoDB/db.js";
 
 dotenv.config();
 
@@ -24,8 +25,14 @@ app.get("/health", (req, res) => {
     });
 });
 
-const port = 8080;
+const startServer = async () => {
+    await connectDB();
 
-server.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-});
+    const port = 8080;
+
+    server.listen(port, () => {
+        console.log(`Server running on port ${port}`);
+    });
+};
+
+startServer();
