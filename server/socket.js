@@ -1,4 +1,5 @@
 import { Server } from "socket.io";
+import { jobProgress } from "./utils/jobStore.js";
 
 let io;
 
@@ -13,6 +14,24 @@ export const initSocket = (server) => {
 
             io.on("connection", (socket) => {
             console.log("Connected:", socket.id);
+
+                    socket.on("join", (jobId) => {
+            if (!jobId) return;
+
+            socket.join(jobId);
+
+            console.log("Joined room:", jobId);
+
+            const state = jobProgress.get(jobId);
+
+            if (state) {
+                socket.emit("progress", state);
+
+                if (state.progress === 100) {
+                    socket.emit("done");
+                }
+            }
+        });
 
             socket.on("disconnect", () => {
                 console.log("Disconnected:", socket.id);
