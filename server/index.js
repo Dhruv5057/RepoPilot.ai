@@ -4,12 +4,14 @@ import http from "http";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./MongoDB/db.js";
+import { initSocket } from "./socket.js";
 
 dotenv.config();
 
 const app = express();
 
 const server = http.createServer(app);
+initSocket(server);
 
 app.use(express.json());
 
